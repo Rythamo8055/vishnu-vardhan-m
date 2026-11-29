@@ -15,17 +15,19 @@ if (typeof window !== 'undefined') {
 // --- LOGO MAPPING ---
 // Using SimpleIcons CDN for consistent SVG logos
 const TECH_LOGOS: Record<string, string> = {
+    'Python': 'https://cdn.simpleicons.org/python/white',
+    'FastAPI': 'https://cdn.simpleicons.org/fastapi/white',
+    'Docker': 'https://cdn.simpleicons.org/docker/white',
+    'Rust': 'https://cdn.simpleicons.org/rust/white',
+    'PyTorch': 'https://cdn.simpleicons.org/pytorch/white',
+    'GitHub Actions': 'https://cdn.simpleicons.org/githubactions/white',
+    'Streamlit': 'https://cdn.simpleicons.org/streamlit/white',
+    'LangGraph': 'https://cdn.simpleicons.org/langchain/white',
+    'Tauri': 'https://cdn.simpleicons.org/tauri/white',
     'Flutter': 'https://cdn.simpleicons.org/flutter/white',
     'Firebase': 'https://cdn.simpleicons.org/firebase/white',
-    'Firebase AI': 'https://cdn.simpleicons.org/firebase/white',
-    'GenUI': 'https://cdn.simpleicons.org/google/white',
     'Gemini': 'https://cdn.simpleicons.org/googlegemini/white',
-    'Dart': 'https://cdn.simpleicons.org/dart/white',
-    'Provider': 'https://cdn.simpleicons.org/codesignal/white',
-    'Geolocator': 'https://cdn.simpleicons.org/googlemaps/white',
-    'Firestore': 'https://cdn.simpleicons.org/firebase/white',
     'SQLite': 'https://cdn.simpleicons.org/sqlite/white',
-    'UX Design': 'https://cdn.simpleicons.org/figma/white',
     'Next.js': 'https://cdn.simpleicons.org/nextdotjs/white',
     'TypeScript': 'https://cdn.simpleicons.org/typescript/white',
     'React': 'https://cdn.simpleicons.org/react/white',
@@ -39,94 +41,166 @@ const STABLE_DELAYS = [0.02, 0.05, 0.03, 0.06, 0.04, 0.07, 0.03, 0.05, 0.04, 0.0
 const DELAY_PER_PATH = 0.1;
 
 // --- REAL PROJECT DATA ---
-const PROJECTS = [
+interface ProjectItem {
+    id: number;
+    title: string;
+    category: string;
+    year: string;
+    description: string;
+    longDescription: string;
+    features: string[];
+    tags: string[];
+    image: string;
+    github: string;
+    live?: string;
+    color: string;
+}
+
+const PROJECTS: ProjectItem[] = [
     {
         id: 1,
-        title: 'AGENTIC UI',
-        category: 'AI / Mobile',
-        year: '2025',
-        description: 'An AI-powered learning assistant with real-time voice capabilities. Built with Flutter, Firebase AI, and GenUI for dynamic AI-generated interactive UI components.',
-        longDescription: `A comprehensive Flutter mobile application that revolutionizes personalized learning through AI. The app features real-time voice conversations using WebSocket connections to Gemini's Live API, enabling users to learn while commuting or exercising.
+        title: 'AEGIS SUPPORT COPILOT',
+        category: 'AI Agents / Evals',
+        year: '2026',
+        description: 'Durable multi-agent support copilot with LangGraph SQLite checkpointing, HITL approval gates, multi-LLM failover, and an LLM-as-a-judge CI gate.',
+        longDescription: `A production-grade multi-agent customer support pipeline built on LangGraph StateGraph with SQLite checkpointing for persistent pause/resume across crashes and Human-in-the-Loop (HITL) approval gates.
 
-Key innovations include dynamic AI-generated UI where the AI returns interactive Flutter widgets like quizzes, flashcards, and progress trackers. The system uses Gemini 2.5 Flash with a custom catalog of 20+ interactive widget types.`,
+Includes automated provider failover (Groq gpt-oss-120b → Google Gemma), runtime ChromaDB citation grounding filters (0.0 grounding violations), and an automated CI quality gate over 60 golden tickets (86.7% triage accuracy, 36 offline unit tests) blocking PRs on >2% regression.`,
         features: [
-            'Real-time voice conversations with AI',
-            'Dynamic AI-generated interactive UI',
-            '20+ custom widget types for learning',
-            'Push-to-talk with visual feedback',
-            'Live audio waveform visualization',
-            'Premium Forui design system'
+            'Durable LangGraph StateGraph with SQLite crash-recovery checkpointing',
+            'Interactive Human-in-the-Loop (HITL) interrupt & resume approval gates',
+            'Automated Groq → Google Gemma failover router & grounding filter',
+            'LLM-as-a-judge CI gate over 60 golden cases (86.7% triage accuracy)',
+            '0.0 grounding violations & 36 offline deterministic unit tests'
         ],
-        tags: ['Flutter', 'Firebase AI', 'GenUI', 'Dart', 'Gemini'],
+        tags: ['Python', 'LangGraph', 'SQLite', 'Streamlit', 'GitHub Actions'],
         image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2000&auto=format&fit=crop',
-        github: 'https://github.com/Rythamo8055/agentic_ui',
+        github: 'https://github.com/Rythamo8055/aegis-support-copilot',
         color: '#7C3AED'
     },
     {
         id: 2,
-        title: 'RYTHAMO CHARITY',
-        category: 'Social Impact',
-        year: '2025',
-        description: 'A Flutter mobile app revolutionizing how donors connect with orphanages. Features real-time updates, geolocation services, and transparent charitable giving.',
-        longDescription: `A comprehensive Flutter mobile application that bridges the gap between donors and orphanages, making charitable giving more transparent, accessible, and impactful.
+        title: 'NEXARA AI (DOCUQA)',
+        category: 'Hybrid RAG / Search',
+        year: '2026',
+        description: 'Hybrid semantic search & grounded RAG engine combining BM25 + MiniLM embeddings (RRF), cross-encoder reranking, and ~80–90% semantic cache cost reduction.',
+        longDescription: `An end-to-end document Q&A and retrieval engine built with token-aware parent-child chunking (800/300 tokens, 15% overlap), ChromaDB, BM25 + vector Reciprocal Rank Fusion (RRF), and cross-encoder reranking (ms-marco-MiniLM-L6-v2).
 
-The app implements a dual authentication flow for donors and orphanages, with role-based navigation. Features include geospatial queries using the Haversine formula for accurate distance calculations, real-time Firestore updates, and optimized image handling with Firebase Storage.`,
+Evaluated with Ragas-style lexical and LLM-judged harnesses achieving 0.982 context precision, 0.791 faithfulness, 100% grounded answers with extractive fallback, 0 stress-test errors, and an embedding-cosine SQLite semantic cache cutting repeat LLM API costs by ~80–90%.`,
         features: [
-            'Dual role system (Donors & Orphanages)',
-            'Real-time donation tracking',
-            'Geolocation-based discovery',
-            'Google Sign-In authentication',
-            'Dark mode support',
-            'Lottie animations'
+            'Hybrid BM25 + MiniLM-L6-v2 vector search via Reciprocal Rank Fusion',
+            'Cross-encoder reranking achieving 0.982 context precision',
+            'Embedding-cosine SQLite semantic cache (~80–90% LLM cost reduction)',
+            '5-provider fallback router (Groq → Gemini → OpenAI → Anthropic → Ollama)',
+            'Prompt-injection guardrails & deterministic extractive fallback'
         ],
-        tags: ['Flutter', 'Firebase', 'Provider', 'Geolocator', 'Firestore'],
-        image: 'https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?q=80&w=2000&auto=format&fit=crop',
-        github: 'https://github.com/Rythamo8055/rythamo_charity',
-        color: '#10B981'
+        tags: ['Python', 'FastAPI', 'SQLite', 'Next.js', 'Streamlit'],
+        image: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=2000&auto=format&fit=crop',
+        github: 'https://github.com/Rythamo8055/docuqa-rag',
+        live: 'https://nexaraium.streamlit.app',
+        color: '#0EA5E9'
     },
     {
         id: 3,
-        title: 'RYTHAMO DAY',
-        category: 'Wellness',
-        year: '2025',
-        description: 'A personal wellness journal that understands you. Features mood tracking, journaling, and personalized insights to support mental health and daily reflection.',
-        longDescription: `A thoughtfully designed personal wellness journal app built with Flutter. The app focuses on mental health support through intuitive mood tracking, guided journaling prompts, and personalized insights based on user patterns.
+        title: 'BREACHKIT REDTEAM LAB',
+        category: 'AI Security / Benchmarks',
+        year: '2026',
+        description: 'Automated OWASP LLM Top 10 adversarial benchmark and guardrails suite with machine-readable JSON scorecards and CI regression gating (100% → 0% attack rate).',
+        longDescription: `An end-to-end LLM security engineering lab that pairs a deliberately vulnerable RAG/tool-calling FastAPI banking target with a 14-probe behavioral attack suite covering 9 OWASP Top 10 LLM categories.
 
-The design philosophy centers on creating a calm, distraction-free experience that encourages daily reflection and self-awareness. Features beautiful themes and smooth animations to make the journaling experience feel premium and personal.`,
+Every metric is generated automatically into machine-readable JSON scorecards with zero hand-written numbers, wired into GitHub Actions (evals/ci_gate.py) to block jailbreak regressions and cut attack success rate from 100% to 0%.`,
         features: [
-            'Intuitive mood tracking',
-            'Guided journaling prompts',
-            'Personalized wellness insights',
-            'Beautiful custom themes',
-            'Daily reflection reminders',
-            'Progress visualization'
+            '14-probe automated attack suite across 9 OWASP LLM Top 10 categories',
+            'Defense middleware layers dropping attack success rate 100% → 0%',
+            'Machine-readable before/after JSON scorecards & automated report',
+            'GitHub Actions adversarial regression CI gate (evals/ci_gate.py)',
+            'Interactive sandbox UI with real-time defense ON/OFF toggles'
         ],
-        tags: ['Flutter', 'Dart', 'SQLite', 'Provider', 'UX Design'],
-        image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=2000&auto=format&fit=crop',
-        github: 'https://github.com/Rythamo8055/rythamo-day',
-        color: '#F59E0B'
+        tags: ['Python', 'FastAPI', 'Docker', 'Streamlit', 'GitHub Actions'],
+        image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2000&auto=format&fit=crop',
+        github: 'https://github.com/Rythamo8055/breachkit-redteam-lab',
+        live: 'https://breachkit-redteam-lab-rcjbgidrmdqwanua4suyhr.streamlit.app/',
+        color: '#EF4444'
     },
     {
         id: 4,
-        title: 'KAHOOT CLONE',
-        category: 'EdTech / Gaming',
-        year: '2024',
-        description: 'A real-time multiplayer quiz game platform built with Next.js and TypeScript. Create, host, and play interactive quizzes with friends or students.',
-        longDescription: `A full-featured Kahoot-style quiz game platform built with Next.js and TypeScript. The application enables users to create custom quizzes, host live game sessions, and compete with participants in real-time.
+        title: 'ARTHIV VOICE AI',
+        category: 'Voice AI / Hiring Agent',
+        year: '2026',
+        description: 'Real-time multimodal AI interview platform with full-duplex WebSocket voice streaming, sliding-window context compression, and PDF resume analysis.',
+        longDescription: `Built with Python, Google ADK, Gemini 3 Flash Native Audio, FastAPI, and Next.js for real-time adaptive voice interviews.
 
-Built using Firebase Studio, the platform leverages modern web technologies for a responsive and engaging experience. The architecture supports real-time synchronization for multiplayer gameplay with minimal latency.`,
+Features bidirectional WebSocket audio streaming, proactive audio and affective dialog, sliding-window context window compression for long sessions, multimodal resume analysis, and SHA-256 device-fingerprint rate limiting deployed for GCP Cloud Run.`,
         features: [
-            'Real-time multiplayer gameplay',
-            'Custom quiz creation',
-            'Live game hosting',
-            'Score leaderboards',
-            'Responsive design',
-            'Firebase integration'
+            'Full-duplex bidirectional WebSocket real-time audio streaming',
+            'Google ADK multi-agent resume analysis & interview planning',
+            'Sliding-window context compression for long interview sessions',
+            'SHA-256 device-fingerprint concurrency rate limiting',
+            'Dockerized FastAPI backend + Next.js frontend on Cloud Run'
         ],
-        tags: ['Next.js', 'TypeScript', 'Firebase', 'React', 'Tailwind'],
-        image: 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?q=80&w=2000&auto=format&fit=crop',
-        github: 'https://github.com/Rythamo8055/kahoot-clone',
-        color: '#EF4444'
+        tags: ['Python', 'FastAPI', 'Gemini', 'Next.js', 'Docker'],
+        image: 'https://images.unsplash.com/photo-1589254065878-42c9da997008?q=80&w=2000&auto=format&fit=crop',
+        github: 'https://github.com/Rythamo8055/GEMINI-3-HACKATHON',
+        color: '#10B981'
+    },
+    {
+        id: 5,
+        title: 'NEEDLE 2 — EDGE LLM',
+        category: 'Edge AI / Systems',
+        year: '2026',
+        description: 'Quantized 45M-parameter agentic LLM (14MB binary, 28MB RAM) embedded in Rust/Tauri executing 17 OS tools in 20ms completely offline.',
+        longDescription: `On-device edge intelligence combining a 45M-parameter tool-calling model with a low-latency Rust/Tauri and Python command palette (needle-ry1).
+
+Executes 17 native OS diagnostics and developer workflows completely offline in 28MB RAM at ~20ms reflex latency with 0.84–0.97 tool-calling confidence.`,
+        features: [
+            '14MB quantized 45M-parameter LLM running in 28MB RAM offline',
+            '~20ms local reflex routing across 17 native OS & CLI tools',
+            '0.84–0.97 tool-calling confidence with zero cloud API latency',
+            'Cross-platform Tauri + Rust & Python desktop architecture'
+        ],
+        tags: ['Rust', 'Tauri', 'Python', 'TypeScript'],
+        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2000&auto=format&fit=crop',
+        github: 'https://github.com/Rythamo8055/needle',
+        color: '#F59E0B'
+    },
+    {
+        id: 6,
+        title: 'SHIPGRAPH',
+        category: 'Delivery Graph / Infra',
+        year: '2026',
+        description: 'Engineering delivery graph explorer connecting 5,311 nodes and 16,957 relationships across incidents, releases, PRs, commits, and engineers.',
+        longDescription: `Connects the dots across people, code, and production deploys—tracing incidents to affected services, releases, PRs, commits, and authoring engineers, plus blast-radius and contributor pathfinding.`,
+        features: [
+            '5,311 graph nodes and 16,957 engineering delivery relationships',
+            'Incident-to-fixer lineage and release blast-radius analysis',
+            'Multi-hop engineer connection pathfinder across shared repos'
+        ],
+        tags: ['TypeScript', 'Next.js', 'React', 'Tailwind'],
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000&auto=format&fit=crop',
+        github: 'https://github.com/Rythamo8055/shipgraph',
+        live: 'https://shipgraph.rythamo.qzz.io',
+        color: '#6366F1'
+    },
+    {
+        id: 7,
+        title: 'CARBON-AWARE SCHEDULING ZOO',
+        category: 'ML Systems / Simulation',
+        year: '2026',
+        description: 'Simulation & energy benchmark comparing 7 scheduling algorithms across 1.2M HPC job traces, real UK/US grid traces, and Intel RAPL ML inference telemetry.',
+        longDescription: `A complete research and simulation framework comparing 7 carbon-aware scheduling algorithms (including Adaptive FTL-style meta-selection) across Batch, Interactive, Streaming ML Inference, and DAG workflows.
+
+Evaluated on 1.2M Frontier-2024 HPC traces and 5,762 real UK/US carbon-intensity intervals alongside Intel RAPL hardware energy telemetry (12.42 ± 0.69 mWh/inference), achieving up to 69.1% carbon reduction on DAG workloads and accompanied by an ACM-format research paper draft.`,
+        features: [
+            '7 scheduling algorithms incl. Adaptive FTL-style meta-selection',
+            'Evaluated across 1.2M Frontier-2024 HPC traces & 5,762 UK/US intervals',
+            'Up to 69.1% carbon reduction (DAG) and 37.4% (Batch)',
+            'Real Intel RAPL energy profiling (12.42 ± 0.69 mWh/inference)',
+            'Complete ACM-format LaTeX paper & reproducible JSON results'
+        ],
+        tags: ['Python', 'PyTorch', 'GitHub Actions'],
+        image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop',
+        github: 'https://github.com/Rythamo8055/Research',
+        color: '#22C55E'
     }
 ];
 
@@ -139,7 +213,7 @@ const ProjectsOverlay = ({ isOpen, onClose }: ProjectsOverlayProps) => {
     const [mounted, setMounted] = useState(false);
     const [showContent, setShowContent] = useState(false);
     const [isAnimating, setIsAnimating] = useState(false);
-    const [selectedProject, setSelectedProject] = useState<typeof PROJECTS[0] | null>(null);
+    const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
     // Refs
     const overlayRef = useRef<HTMLDivElement>(null);
@@ -787,6 +861,17 @@ const ProjectsOverlay = ({ isOpen, onClose }: ProjectsOverlayProps) => {
                                     </svg>
                                     View on GitHub
                                 </a>
+                                {selectedProject.live && (
+                                    <a
+                                        href={selectedProject.live}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={styles.githubBtn}
+                                        style={{ background: 'transparent', border: `1px solid ${selectedProject.color}` }}
+                                    >
+                                        Live Demo ↗
+                                    </a>
+                                )}
                             </div>
                         </div>
                     </div>

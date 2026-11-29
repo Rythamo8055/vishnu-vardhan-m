@@ -70,12 +70,12 @@ const IdentityHUD = () => {
             <div className={`${styles.glassPanel} ${styles.panelBL}`}>
                 <span className={styles.sectionHeader}>// MODULES</span>
                 <div className={styles.skillList}>
-                    <SkillItem name="AI_ENGINEER" />
+                    <SkillItem name="AI_AGENTS" />
+                    <SkillItem name="LLM_EVALS" />
+                    <SkillItem name="PYTHON_ML" />
                     <SkillItem name="FULLSTACK_DEV" />
-                    <SkillItem name="PYTHON_DEV" />
-                    <SkillItem name="FLUTTER_UI" />
-                    <SkillItem name="GEN_AI" />
-                    <SkillItem name="CSE_STUDENT" />
+                    <SkillItem name="EDGE_RUST_AI" />
+                    <SkillItem name="CSE_2027" />
                 </div>
             </div>
 
@@ -84,16 +84,20 @@ const IdentityHUD = () => {
                 <span className={styles.sectionHeader}>// PROFILE_DATA</span>
                 <div className={styles.statRow}>
                     <span className={styles.label}>CLASS</span>
-                    <span className={styles.value}>ASPIRING AI ENGINEER</span>
+                    <span className={styles.value}>AI SYSTEMS &amp; FULLSTACK ENG</span>
                 </div>
                 <div className={styles.statRow}>
                     <span className={styles.label}>EXP</span>
-                    <span className={styles.value}>3RD YEAR CSE</span>
+                    <span className={styles.value}>FINAL-YEAR CSE (2027)</span>
+                </div>
+                <div className={styles.statRow}>
+                    <span className={styles.label}>OSS</span>
+                    <span className={styles.value}>SKTIME (7 MERGED PRS)</span>
                 </div>
                 <div className={styles.statRow}>
                     <span className={styles.label}>MISSION</span>
                     <span className={styles.value} style={{ fontSize: '0.75rem', lineHeight: '1.4' }}>
-                        "CODING THE FUTURE OF AI."
+                        &quot;SHIPPING EVAL-GATED AI SYSTEMS.&quot;
                     </span>
                 </div>
             </div>

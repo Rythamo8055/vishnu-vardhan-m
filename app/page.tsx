@@ -63,13 +63,13 @@ export default function Home() {
               <h1 className={styles.aboutTitle}>ABOUT ME</h1>
               <div ref={bioRef} className={styles.bioContainer}>
                 <p className={styles.bioText}>
-                  I am a <span className={styles.highlight}>3rd Year Computer Science</span> student and a <span className={styles.highlight}>Fullstack Engineer</span> driven by First Principles. I don&apos;t just write code; I architect intelligent systems that bridge the gap between human intent and machine execution.
+                  I am a <span className={styles.highlight}>Final-Year CSE (2027 Batch)</span> student and <span className={styles.highlight}>AI Systems &amp; Fullstack Engineer</span> driven by First Principles. I authored <span className={styles.highlight}>7 merged PRs to sktime</span> (7.8k+ stars) and build evaluation-gated AI agents, hybrid semantic search, and resilient backend systems.
                 </p>
                 <p className={styles.bioText}>
-                  My expertise lies in the bleeding edge of <span className={styles.highlight}>Generative UI</span> and <span className={styles.highlight}>LLM Agents</span>. I build applications where the interface adapts in real-time, powered by the logic of <span className={styles.highlight}>Python</span> and the fluidity of <span className={styles.highlight}>Flutter</span>.
+                  From durable <span className={styles.highlight}>LangGraph</span> multi-agent workflows and <span className={styles.highlight}>OWASP LLM red-teaming</span> (100% → 0% attack reduction) to <span className={styles.highlight}>20ms on-device Rust LLMs</span> and real-time voice AI in <span className={styles.highlight}>Python</span>, I ramp up quickly on complex stacks and turn benchmarks into production software.
                 </p>
                 <p className={styles.bioText}>
-                  From crafting pixel-perfect web experiences with <span className={styles.highlight}>Next.js</span> to training custom models, I am obsessed with the entire stack. I am not just looking for a job; I am looking for problems that demand a <span className={styles.highlight}>Creative Technologist</span>.
+                  Across cross-functional team SDLCs at <span className={styles.highlight}>HealthMetro</span> and end-to-end product delivery for <span className={styles.highlight}>10 clients (including international)</span>, I ship clean <span className={styles.highlight}>Next.js, FastAPI &amp; Flutter</span> systems while translating deep technical trade-offs clearly for everyone.
                 </p>
               </div>
             </div>
