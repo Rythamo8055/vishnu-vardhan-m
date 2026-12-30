@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://me.rythamo.com/$1",
+      "permanent": true
+    }
+  ]
+}
